@@ -1,0 +1,19 @@
+{
+  "name": "ai-trading-console",
+  "version": "1.0.0",
+  "description": "FastAPI + React console for DeepSeek-driven Binance USDT-M futures decisions.",
+  "private": true,
+  "scripts": {
+    "api": "python -m backend.app.main --host 0.0.0.0 --port 8787",
+    "api:auto": "python -m backend.app.main --host 0.0.0.0 --port 8787 --auto-start-loop",
+    "web": "python -m backend.app.main --host 0.0.0.0 --port 8787",
+    "web:auto": "python -m backend.app.main --host 0.0.0.0 --port 8787 --auto-start-loop",
+    "web:react": "npm --prefix frontend run dev",
+    "build:react": "npm --prefix frontend run build",
+    "stack": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-stack.ps1",
+    "stack:auto": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-stack.ps1 -AutoStartLoop",
+    "stop:stack": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-stack.ps1",
+    "reset:trades": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/reset-trading-data.ps1",
+    "preview-prompt": "python -m backend.scripts.preview_prompt"
+  }
+}

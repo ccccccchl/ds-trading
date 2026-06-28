@@ -1,0 +1,20 @@
+services:
+  ai-trading-console:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-trading-console:latest
+    container_name: ai-trading-console
+    env_file:
+      - .env
+    environment:
+      WEB_PORT: "8787"
+    ports:
+      - "${WEB_PORT:-8787}:8787"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  # 如果你确认要容器启动后自动运行交易循环，可以改用下面的 command：
+  # command: ["python", "-m", "backend.app.main", "--host", "0.0.0.0", "--port", "8787", "--auto-start-loop"]
